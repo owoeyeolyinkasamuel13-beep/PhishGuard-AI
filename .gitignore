@@ -1,6 +1,17 @@
-__pycache__/
-*.pyc
 venv/
-.env
+__pycache__/
 .vscode/
-*.db-journal
+
+# Datasets
+dataset/
+
+# Training outputs
+model/*.npy
+model/*.png
+
+# Model checkpoints (optional)
+model/*.keras
+
+# Python cache
+*.pyc
+
