@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <h2>PhishGuard AI</h2>
+
+            <span>Hybrid CNN Email Security</span>
+
+        </div>
+
+    </div>
+    
+
+    <div class="status">
+
+        <span class="status-dot"></span>
+
+        Hybrid CNN Ready
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <h1>
+
+        AI-Powered Phishing Email Detection
+
+    </h1>
+
+    <p>
+
+        Detect phishing emails instantly using our Hybrid CNN deep learning model
+        trained on thousands of legitimate and phishing emails.
+
+    </p>
+
+</section>
+
+<!-- ================= ANALYZER ================= -->
+
+<section class="analyzer">
+
+    <form id="emailForm">
+
+        <textarea
+
+            id="email"
+
+            name="email"
+
+            placeholder="Paste suspicious email here..."
+
+            required
+
+        ></textarea>
+
+
+        <div class="upload-section">
+
+            <label for="emailFile" class="upload-btn">
+
+                <i class="fa-solid fa-upload"></i>
+
+                Upload Email File
+
+            </label>
+
+            <input
+                type="file"
+                id="emailFile"
+                accept=".txt,.eml">
+
+            <span id="selectedFile">
+
+                No file selected
+
+            </span>
+
+            <button
+                type="button"
+                id="removeFile"
+                class="clear-btn">
+
+                Remove File
+
+            </button>
+
+            <div id="dropZone" class="drop-zone">
+
+                <p>
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Drag & Drop your email here
+                </p>
+
+                <p>or</p>
+
+                <label for="emailFile" class="upload-btn">
+                    Upload Email (.txt / .eml)
+                </label>
+
+                <input
+                    type="file"
+                    id="emailFile"
+                    accept=".txt,.eml">
+
+                <span id="selectedFile">
+                    No file selected
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button type="submit" id="analyzeBtn">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Analyze Email
+
+            </button>
+
+            <button type="reset" class="clear-btn">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Clear
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- ================= LOADING ================= -->
+
+<section id="loading" class="hidden">
+
+    <div class="loading-card">
+
+        <div class="spinner"></div>
+
+        <h2>Analyzing Email...</h2>
+
+        <p>Please wait while the Hybrid CNN model examines the email.</p>
+
+    </div>
+
+</section>
+
+<!-- ================= RESULTS ================= -->
+
+<section id="results" class="hidden">
+
+    <h2 class="section-title">Analysis Result</h2>
+
+    <div class="result-grid">
+
+        <div class="result-card">
+            <i class="fa-solid fa-shield-virus card-icon"></i>
+            <h3>Prediction</h3>
+            <h1 id="prediction">-</h1>
+        </div>
+
+        <div class="result-card">
+            <i class="fa-solid fa-chart-line card-icon"></i>
+            <h3>Confidence</h3>
+            <h1 id="confidence">-</h1>
+        </div>
+
+        <div class="result-card">
+            <i class="fa-solid fa-triangle-exclamation card-icon"></i>
+            <h3>Risk Score</h3>
+            <h1 id="riskScore">-</h1>
+        </div>
+
+        <div class="result-card">
+            <i class="fa-solid fa-gauge-high card-icon"></i>
+            <h3>Risk Level</h3>
+            <h1 id="riskLevel">-</h1>
+        </div>
+
+    </div>
+
+    <!-- Threat Meter -->
+
+    <div class="meter-card">
+
+        <h3>Threat Level</h3>
+
+        <div class="meter">
+
+            <div id="meterFill"></div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= CONFIDENCE GAUGE ================= -->
+
+<div class="gauge-container">
+
+    <h3>AI Confidence</h3>
+
+    <div class="gauge">
+
+        <svg width="220" height="220">
+
+            <circle
+                class="bg-circle"
+                cx="110"
+                cy="110"
+                r="90">
+            </circle>
+
+            <circle
+                id="progressCircle"
+                class="progress-circle"
+                cx="110"
+                cy="110"
+                r="90">
+            </circle>
+
+        </svg>
+
+        <div id="gaugeValue">
+
+            0%
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>AI Analysis Summary</h3>
+
+    <p id="analysisSummary">
+
+        Waiting for analysis...
+
+    </p>
+
+</div>
+
+<div class="reason-card">
+
+    <h3>Detection Reasons</h3>
+
+    <ul id="reasonList">
+
+        <li>Waiting for analysis...</li>
+
+    </ul>
+
+</div>
+
+</section>
+
+<section class="preview-section">
+
+    <h2 class="section-title">
+
+        Email Preview
+
+    </h2>
+
+    <div class="preview-card">
+
+        <pre id="emailPreview">
+
+No email analysed yet.
+
+        </pre>
+
+    </div>
+
+</section>
+
+<section class="feature-section">
+
+    <h2 class="section-title">Email Feature Statistics</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-link feature-icon"></i>
+            <h3>URLs</h3>
+            <h1 id="urlCount">0</h1>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-key feature-icon"></i>
+            <h3>Keywords</h3>
+            <h1 id="keywordCount">0</h1>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-envelope feature-icon"></i>
+            <h3>Email Addresses</h3>
+            <h1 id="emailCount">0</h1>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-globe feature-icon"></i>
+            <h3>IP Addresses</h3>
+            <h1 id="ipCount">0</h1>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-code feature-icon"></i>
+            <h3>HTML Tags</h3>
+            <h1 id="htmlCount">0</h1>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="chart-section">
+
+    <h2 class="section-title">
+
+        Risk Analysis Chart
+
+    </h2>
+
+    <div class="chart-card">
+
+        <canvas id="riskChart"></canvas>
+
+    </div>
+
+</section>
+
+
+
+<button id="downloadReport" class="download-btn">
+
+    <i class="fa-solid fa-download"></i>
+
+    Download Report
+
+</button>
+
+<section class="history-section">
+
+    <h2 class="section-title">
+
+        Analysis History
+
+    </h2>
+
+    <table id="historyTable">
+
+        <thead>
+
+            <tr>
+
+                <th>Date</th>
+
+                <th>Prediction</th>
+
+                <th>Confidence</th>
+
+                <th>Risk</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<section class="model-section">
+
+    <h2 class="section-title">
+
+        Hybrid CNN Model Information
+
+    </h2>
+
+    <div class="model-card">
+
+        <div class="model-item">
+
+            <h3>Architecture</h3>
+
+            <p>Hybrid Convolutional Neural Network (CNN)</p>
+
+        </div>
+
+        <div class="model-item">
+
+            <h3>Accuracy</h3>
+
+            <p>98.54%</p>
+
+        </div>
+
+        <div class="model-item">
+
+            <h3>Precision</h3>
+
+            <p>97.66%</p>
+
+        </div>
+
+        <div class="model-item">
+
+            <h3>Recall</h3>
+
+            <p>99.25%</p>
+
+        </div>
+
+        <div class="model-item">
+
+            <h3>F1-Score</h3>
+
+            <p>98.45%</p>
+
+        </div>
+
+        <div class="model-item">
+
+            <h3>Dataset</h3>
+
+            <p>34,191 Email Samples</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="performance">
+
+    <h2 class="section-title">Model Performance</h2>
+
+    <div class="performance-grid">
+
+        <div class="performance-card">
+            <h3>Accuracy</h3>
+            <h1>98.54%</h1>
+        </div>
+
+        <div class="performance-card">
+            <h3>Precision</h3>
+            <h1>97.66%</h1>
+        </div>
+
+        <div class="performance-card">
+            <h3>Recall</h3>
+            <h1>99.25%</h1>
+        </div>
+
+        <div class="performance-card">
+            <h3>F1 Score</h3>
+            <h1>98.45%</h1>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<footer>
+
+    © 2026 PhishGuard AI • Olayinka
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
