@@ -27,3 +27,5 @@ uploads/
 *.so
 
 .vscode/
+
+dataset/
